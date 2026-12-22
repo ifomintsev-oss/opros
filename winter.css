@@ -162,9 +162,11 @@ h1{font-size:clamp(44px,5.1vw,82px);line-height:1;margin:20px 0 18px;letter-spac
 .cover nav{margin-top:16px;width:100%}
 [data-kind=intro] .back{display:none}
 .cover .go{margin:0;width:min(400px,43%);min-height:68px;font-size:22px}
-.cover .ny{margin:18px 0 0;padding:20px 24px;border-radius:14px;background:var(--soft);font-weight:700}
+.cover .ny{margin:16px 0 0;font-weight:700}
 
 @media(min-width:801px){
+ /* Финал: текст не заходит на иллюстрацию */
+ [data-kind=done] #app p{max-width:min(390px,28vw)}
  /* Подложка: текст шага читается поверх иллюстрации */
  .ask #app,.ask nav{position:relative}
  .ask nav::before,.ask .ends::before,.ask .hint:not(:empty)::before{content:"";position:absolute;inset:-6px -10px;z-index:-1;border-radius:14px;background:rgba(252,248,241,.92);filter:blur(4px)}
