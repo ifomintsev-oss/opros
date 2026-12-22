@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Опрос жителей о клинике долголетия</title>
+<meta name="claude:search" content="Интерактивный опросник для жителей жилого комплекса о будущей клинике доказательной медицины долголетия. Человек отвечает на вопросы по шагам, выбирает варианты и двигает ползунки цены, в конце видит сводку ответов. Похож на анкету в стиле Typeform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a1b);--ink:light-dark(#0f2526,#e8f1f0);--mute:light-dark(#4d6566,#9fb5b4);--band:light-dark(#0f3d3e,#0f3d3e);--soft:light-dark(#eef5f4,#132a2b);--line:light-dark(#cfdedd,#28494a);--acc:#e4572e;--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--on);padding:18px 16px}
+header .w{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header b{font:700 17px Manrope,sans-serif}
+header .hd{display:flex;gap:12px;align-items:center}
+.rst{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 14px Inter;cursor:pointer}
+header small{opacity:.8;font-size:14px}
+.w{max-width:760px;margin:0 auto}
+.bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+main{padding:28px 16px 120px}
+h1{font:800 clamp(28px,5vw,44px)/1.08 Manrope,sans-serif;margin:0 0 14px}
+h2{font:700 clamp(22px,3.6vw,30px)/1.15 Manrope,sans-serif;margin:0 0 8px}
+.hint{color:var(--mute);margin:0 0 20px;font-size:15px}
+.tag{display:inline-block;font:600 13px Inter;color:var(--acc);margin-bottom:8px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 16px Inter;text-align:start;cursor:pointer;width:100%}
+.opt:hover{border-color:var(--band)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.opt .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:700 13px Manrope}
+.opt[aria-pressed=true] .n{background:var(--acc);color:#fff}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale .opt{justify-content:center;font:700 18px Manrope;padding:0}
+.ends{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:6px;gap:12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:110px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:16px Inter;background:var(--bg);color:var(--ink)}
+.offer{border-radius:22px;overflow:hidden;margin-bottom:26px;border:1.5px solid var(--line);background:var(--bg)}
+.oh{background:var(--band);color:#fff;padding:26px 22px 22px}
+.oh .k{display:inline-block;background:var(--acc);color:#fff;font:700 13px Inter;padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.oh h3{font:800 clamp(24px,4.4vw,34px)/1.1 Manrope;margin:0 0 10px}
+.oh p{margin:0;opacity:.92}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;padding:22px;background:#fff4ef;color:#3a160b;align-items:center}
+:root[data-theme=dark] .res{background:#2a1a14;color:#ffe9e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .res{background:#2a1a14;color:#ffe9e0}}
+.res .lead{grid-column:1/-1;font-weight:600;font-size:15px}
+.cmps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp{background:rgba(255,255,255,.6);border-radius:14px;padding:12px 14px}
+:root[data-theme=dark] .cmp{background:rgba(0,0,0,.2)}
+.cmp span{font:700 15px Manrope;display:block}
+.cmp b{font:800 clamp(34px,7vw,48px)/1.05 Manrope;color:#c98a74;display:block}
+.cmp.hi b{color:var(--acc)}
+.cmp small{font-size:14px;font-weight:600}
+.tc .me{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--soft);font:600 14px Inter}
+.res .big{font:800 clamp(44px,9vw,64px)/1 Manrope;color:var(--acc)}
+.res .big small{display:block;font:600 15px Inter;color:inherit;margin-top:6px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;white-space:nowrap;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:14px;border-radius:7px;background:#e8c9bd}
+.bars .on i{background:var(--acc)}
+.bars b{font:800 16px Manrope}
+.bars p{margin:0 0 4px;font-weight:600;font-size:14px}
+@media(max-width:560px){.res{grid-template-columns:minmax(0,1fr)}}
+.sci{padding:16px 22px;border-bottom:1px solid var(--line);font-size:15px}
+.sci summary{cursor:pointer;font:700 14px Manrope;min-height:40px;display:flex;align-items:center;color:var(--band)}
+:root[data-theme=dark] .sci summary{color:#8fd3cf}
+.sci ul{margin:4px 0 0;padding-inline-start:18px;font-size:14px;color:var(--mute)}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:22px}
+.pts div{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.pts svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:var(--soft);color:var(--band)}
+:root[data-theme=dark] .pts svg{color:#8fd3cf}
+.pts b{display:block;font:700 16px Manrope;margin-bottom:2px}
+.tars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;padding:0 22px 22px}
+.tc{border:2px solid var(--line);border-radius:18px;padding:18px}
+.tc h4{font:800 22px Manrope;margin:0}
+.tc .pr{font:800 28px Manrope;color:var(--acc);margin:6px 0 2px}
+.tc .pr small{font:500 14px Inter;color:var(--mute)}
+.tc .yr{font:600 14px Inter;color:var(--mute)}
+.tc ul{list-style:none;padding:0;margin:12px 0 0}
+.tc li{position:relative;padding-inline-start:26px;margin-bottom:8px;font-size:15px}
+.tc li::before{content:"";position:absolute;inset-inline-start:0;top:4px;width:16px;height:16px;border-radius:50%;background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat}
+.tc li.all{font-weight:700}
+.mods{padding:0 22px 22px}
+.mods summary{cursor:pointer;font:700 15px Manrope;color:var(--band);min-height:44px;display:flex;align-items:center}
+:root[data-theme=dark] .mods summary{color:#8fd3cf}
+.mods ol{margin:6px 0 0;padding-inline-start:20px;font-size:15px}
+.mods li{margin-bottom:8px}
+.sl{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.sl label{display:block;font-weight:600;margin-bottom:10px}
+.sl .val{font:800 26px Manrope;color:var(--acc)}
+.sl .val.empty{color:var(--mute);font:500 15px Inter}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);cursor:pointer}
+.sl.untouched input[type=range]::-webkit-slider-thumb{opacity:.35}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:8px}
+.grid{display:grid;gap:14px}
+.row{border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.row h4{margin:0 0 10px;font:700 17px Manrope}
+.row .opts{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px}
+nav .w{display:flex;gap:10px;justify-content:space-between}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;font:700 16px Manrope;cursor:pointer}
+.go{background:var(--acc);color:#fff;flex:1;max-width:320px;margin-inline-start:auto}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.back{background:var(--soft);color:var(--ink)}
+.rk .opt .n:empty{background:transparent;border:1.5px dashed var(--line)}
+pre{background:var(--soft);padding:14px;border-radius:12px;overflow-x:auto;font-size:13px;max-height:340px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>Клиника долголетия в вашем комплексе</b><span class="hd"><small id="step">Опрос жителей · 10 минут</small><button type="button" class="rst" id="rst">Начать сначала</button></span></div><div class="w"><div class="bar"><i id="prog"></i></div></div></header>
+<main><div class="w" id="app"><h1>Загрузка опроса…</h1></div></main>
+<nav><div class="w"><button class="btn back" id="back" type="button">Назад</button><button class="btn go" id="next" type="button">Далее</button></div></nav>
+<script>
+{
+const T=(id,tag,q,o)=>({id,tag,q,...o});
+const VW=[["vw1","Так дёшево, что вы усомнитесь в качестве"],["vw2","Выгодная покупка"],["vw3","Дорого, но вы ещё готовы подумать"],["vw4","Так дорого, что точно не купите"]];
+const INT=["Точно да","Скорее да","Не уверен(а)","Скорее нет","Точно нет"];
+const G={"m30-44":[4.8,3.4,63,7.7,5.9,47,70],"m45-59":[3.6,2.4,59,6.1,4.6,45,67],"m60-74":[2.1,1.3,68,4.1,2.7,60,74],"f30-44":[2.0,1.6,76,4.5,4.1,70,80],"f45-59":[2.3,1.7,73,4.6,3.8,66,79],"f60-74":[1.9,1.3,79,3.8,2.9,73,83]};
+const grp=a=>G[a.f2+(a.f3==="lt30"?"30-44":a.f3)];
+const nf=x=>String(x).replace(".",",");
+const yrs=x=>{const n=Math.floor(x);return Number.isInteger(x)?(n%10===1&&n%100!==11?"год":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"года":"лет"):"года"};
+const ic={doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
+ world:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
+ ev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>'};
+function res(a){const g=grp(a);
+ if(!g)return `<div class="res"><div class="lead">Людям с факторами риска клиника при выполнении плана может дать</div><div class="big">+4…13<small>лет жизни</small></div><div>из них 3…9 лет здоровой жизни. Для вашего возраста отдельного расчёта у нас пока нет.</div></div>`;
+ const col=(n,y,hy,cls)=>`<div class="cmp ${cls}"><span>${n}</span><b>+${nf(y)}</b><small>${yrs(y)} жизни, из них ${nf(hy)} — здоровой</small></div>`;
+ const bar=(l,v,on)=>`<div class="${on?"on":""}"><span>${l}</span><i style="width:${v}%"></i><b>${v}%</b></div>`;
+ return `<div class="res"><div class="lead">Для вашей возрастно-половой группы клиника при выполнении плана может дать в среднем</div>
+ <div class="cmps">${col("Базовая подписка",g[0],g[1],"")}${col("Расширенная подписка",g[3],g[4],"hi")}</div>
+ <div class="bars"><p>Шанс дожить до 80 лет</p>${bar("Сейчас",g[5])}${g[2]!=null?bar("С базовой",g[2]):""}${bar("С расширенной",g[6],1)}</div></div>`}
+function offer(a,price){const g=grp(a),me=(y,hy)=>g?`<div class="me">Для вас: +${nf(y)} ${yrs(y)} жизни, из них ${nf(hy)} — здоровой</div>`:"";const pr=(v,y)=>price?`<div class="pr">${v} ₸ <small>в месяц</small></div><div class="yr">или ${y} ₸ за год, скидка 10%</div>`:"";
+ return `<div class="offer">
+<div class="oh"><span class="k">Предложение для жителей</span><h3>Клиника доказательной медицины долголетия прямо в вашем доме</h3><p>Здесь вас знают по имени, а план здоровья составлен лично под вас.</p></div>
+${res(a)}
+<div class="sci"><b>На чём основан расчёт.</b> Мы взяли таблицы дожития Астаны и данные исследования ВОЗ STEPS о факторах риска в Казахстане. Эффект каждой программы взят из метаанализов и крупных исследований в журналах The Lancet, NEJM, BMJ и из Кокрейновской библиотеки. Большинство эффектов оценены по десяткам исследований, крупнейшие из них включали сотни тысяч участников.
+<details><summary>Основные источники</summary><ul>
+<li>Давление: Ettehad и соавт., The Lancet, 2016</li>
+<li>Холестерин: Cholesterol Treatment Trialists, The Lancet, 2010</li>
+<li>Отказ от курения: Jha и соавт., NEJM, 2013</li>
+<li>Нагрузка и силовые тренировки: Momma и соавт., Br J Sports Med, 2022</li>
+<li>Снижение веса: Ma и соавт., BMJ, 2017</li>
+<li>Профилактика диабета: исследование Da Qing, Lancet Diabetes Endocrinol, 2019</li>
+<li>Профилактика падений: Кокрейновский обзор, 2019</li>
+<li>Скрининги: рекомендации USPSTF уровней A и B</li>
+</ul></details></div>
+<div class="pts">
+<div>${ic.doc}<span><b>Свой семейный врач</b>Ведёт всю семью и помнит историю каждого. Ночью и в выходные на связи дежурный семейный врач.</span></div>
+<div>${ic.world}<span><b>Врачи мирового уровня</b>Обучены у ведущих специалистов профилактической медицины и медицины долголетия, работают по международным протоколам.</span></div>
+<div>${ic.ev}<span><b>Только доказанное</b>Никаких проверок «на всякий случай»: только то, что доказанно продлевает жизнь в вашем возрасте.</span></div>
+<div>${ic.home}<span><b>Рядом и в телефоне</b>Клиника в вашем доме, приложение каждый день подсказывает следующий шаг.</span></div>
+</div>
+<div class="tars">
+<div class="tc"><h4>Базовая подписка</h4>${pr("60 000","648 000")}${me(g?.[0],g?.[1])}<ul><li>Свой и дежурный семейный врач на связи</li><li>Умная скрининговая диагностика по стандартам USPSTF</li><li>Наблюдение и коррекция всех хронических болезней, включая лечение ожирения</li><li>Сопровождение в коррекции вредных привычек</li></ul></div>
+<div class="tc"><h4>Расширенная подписка</h4>${pr("180 000","1 944 000")}${me(g?.[3],g?.[4])}<ul><li class="all">Всё из базовой подписки</li><li>Нагрузка и силовые тренировки, рассчитанные лично под вас, с профессиональными абилитологами</li><li>Питание и снижение веса с диетологом</li><li>Ментальное благополучие и здоровый сон: управление тревожностью, коррекция бессонницы без таблеток, при показаниях исследование сна</li><li>Восстановление в спа-центре вашего комплекса</li></ul></div>
+</div>
+<details class="mods"><summary>Подробнее о программах</summary><ol>
+<li><b>Умная скрининговая диагностика.</b> Только проверки с доказанной пользой для вашего возраста и риска, по стандартам USPSTF (Рабочая группа по профилактическим услугам США).</li>
+<li><b>Коррекция образа жизни.</b> Нагрузка и силовые тренировки, рассчитанные по тесту физической формы, первые 12 недель с абилитологом. Сопровождение в коррекции вредных привычек, снижение веса с диетологом.</li>
+<li><b>Ментальное благополучие и здоровый сон.</b> Управление тревожностью. Коррекция бессонницы без таблеток методом когнитивно-поведенческой терапии, при показаниях исследование сна.</li>
+<li><b>Наблюдение и коррекция хронических болезней, включая ожирение.</b> Подбор и контроль лечения, давление, холестерин и сахар в цели, домашние приборы с передачей данных врачу.</li>
+<li><b>Активность и общение для старших жителей.</b> Занятия на равновесие и силу, групповые встречи.</li>
+</ol></details>
+</div>`}
+const cardNoPrice=a=>offer(a,false);
+const cardPrice=a=>offer(a,true);
+const resident=a=>["live","relatives"].includes(a.a1);
+const S=[
+ {id:"intro",type:"intro"},
+ T("f2","О вас","Ваш пол",{type:"one",opts:[["m","Мужской"],["f","Женский"]]}),
+ T("f3","О вас","Ваш возраст",{type:"one",opts:[["lt30","До 30"],["30-44","30–44"],["45-59","45–59"],["60-74","60–74"],["75+","75 и старше"]]}),
+ T("a1","О вас","Как вы планируете использовать квартиру?",{type:"one",opts:[["live","Буду жить сам(а) или с семьёй"],["relatives","Будут жить родственники"],["rent","Сдавать в аренду"],["invest","Держу как вложение, пока не решил(а)"]]}),
+ T("a2","О вас","Сколько месяцев в году вы или те, кто будет жить в квартире, проводите в Астане?",{type:"one",opts:[["lt3","Меньше 3"],["3-6","3–6"],["7-10","7–10"],["all","Почти весь год"]]}),
+ T("a3","О вас","Кто в семье обычно решает, где лечиться и обследоваться?",{type:"one",opts:[["me","Я"],["spouse","Супруг(а)"],["both","Решаем вместе"],["each","Каждый сам за себя"]]}),
+ T("b1","Как сейчас","Сколько ваша семья примерно тратит на платную медицину за год, включая обследования за рубежом?",{type:"one",opts:[["lt0.5","До 500 тыс. ₸"],["0.5-1.5","0,5–1,5 млн ₸"],["1.5-3","1,5–3 млн ₸"],["3-6","3–6 млн ₸"],["gt6","Больше 6 млн ₸"],["dk","Не знаю"]]}),
+ T("b2","Как сейчас","Есть ли у вас добровольная медицинская страховка?",{type:"one",opts:[["own","Личная"],["employer","От работодателя"],["no","Нет"]]}),
+ T("b3","Как сейчас","Есть ли у вас врач, которому вы звоните первым, если что-то случилось?",{type:"one",opts:[["yes","Да"],["no","Нет"]]}),
+ T("b4","Как сейчас","Когда вы последний раз проходили профилактическое обследование?",{type:"one",opts:[["lt1","Меньше года назад"],["1-3","1–3 года назад"],["gt3","Больше 3 лет назад"],["never","Никогда"]]}),
+ T("b5","Как сейчас","Где вы обычно обследуетесь?",{type:"one",opts:[["kz","В Казахстане"],["abroad","За рубежом"],["both","И там, и там"],["none","Не обследуюсь"]],show:a=>a.b4!=="never"}),
+ T("c1","Предложение","Насколько вам в целом интересно такое предложение?",{type:"scale",pre:cardNoPrice,ends:["Совсем не интересно","Очень интересно"]}),
+ T("c2","Предложение","Насколько вы верите, что клиника может дать такой результат?",{type:"scale",ends:["Совсем не верю","Полностью верю"]}),
+ T("c3","Предложение","Чем это отличается от того, что у вас есть сейчас?",{type:"one",opts:[["same","Ничем, у меня есть то же самое"],["some","Немного отличается"],["much","Сильно отличается"]]}),
+ T("c4","Предложение","Нажмите на части предложения по порядку: от самой важной для вас до наименее важной.",{type:"rank",opts:[["dx","Умная скрининговая диагностика"],["life","Коррекция образа жизни"],["chronic","Наблюдение и коррекция хронических болезней, включая ожирение"],["mind","Ментальное благополучие и здоровый сон"],["senior","Активность и общение для старших"],["gp","Свой и дежурный семейный врач"]]}),
+ T("c5","Предложение","Чего здесь не хватает, чтобы вы захотели подписаться?",{type:"text",optional:true}),
+ T("vwB","Цена","Базовая подписка. Передвиньте ползунки: сколько в месяц за одного человека…",{type:"vw",tariff:"Базовая подписка",max:300000,hint:"Цен мы пока не называем: нам важно ваше собственное ощущение."}),
+ T("vwE","Цена","Расширенная подписка. Передвиньте ползунки: сколько в месяц за одного человека…",{type:"vw",tariff:"Расширенная подписка",max:600000}),
+ T("d1","Подписка","Если клиника откроется в декабре 2028 года на этих условиях, оформите ли вы подписку?",{type:"intent",pre:cardPrice,rows:[["d1b","Базовая подписка, 60 000 ₸"],["d1e","Расширенная подписка, 180 000 ₸"]]}),
+ T("d2","Подписка","При какой цене в месяц вы бы точно оформили расширенную подписку?",{type:"slider",max:180000,step:5000,show:a=>["Не уверен(а)","Скорее нет","Точно нет"].includes(a.d1e),none:"Ни при какой цене"}),
+ T("d3","Подписка","Как удобнее платить?",{type:"one",opts:[["month","Помесячно"],["year","За год со скидкой 10%"],["any","Неважно"]]}),
+ T("d4","Подписка","Кого ещё из семьи вы бы подключили?",{type:"multi",opts:[["spouse","Супруга(у)"],["kids18","Детей старше 18"],["parentsAst","Родителей, живущих в Астане"],["parentsOther","Родителей из другого города"],["nobody","Никого"]],show:resident}),
+ T("e1","Сомнения","Что может помешать вам оформить подписку?",{type:"multi",opts:[["price","Дорого"],["owndoc","Уже есть свой врач или клиника"],["abroad","Обследуюсь за рубежом"],["trust","Не верю в обещанный результат"],["time","Нет времени выполнять план"],["away","Не буду жить в Астане постоянно"],["other","Другое"]]}),
+ T("e2","Сомнения","Что заставило бы вас отказаться от подписки через год?",{type:"text",optional:true,show:resident}),
+ T("f1","Последний шаг","Хотите получить приоритетную запись и стать одним из первых подписчиков клиники?",{type:"one",opts:[["yes","Да"],["no","Нет"]]}),
+ T("f4","О вас","Кто будет жить в квартире?",{type:"multi",opts:[["kids","Дети до 18"],["old","Родственники старше 65"],["adults","Только взрослые до 65"]],show:resident}),
+ {id:"done",type:"done"}
+];
+let st={i:0,a:{}},lastI=-1;
+const app=document.getElementById("app"),nx=document.getElementById("next"),bk=document.getElementById("back");
+const fmt=v=>Math.round(v).toLocaleString("ru-RU")+" ₸";
+const vis=()=>S.filter(s=>!s.show||s.show(st.a));
+const save=()=>window.claude?.hot?.snapshot?.(()=>st);
+function ok(s){const a=st.a;
+ if(["intro","done"].includes(s.type)||s.optional)return true;
+ if(s.type==="intent")return s.rows.every(r=>a[r[0]]);
+ if(s.type==="vw"){const v=VW.map(x=>a[s.id+x[0]]);if(v.some(x=>x==null))return false;return v.every((x,k)=>!k||x>=v[k-1])}
+ if(s.type==="rank")return (a[s.id]||[]).length===s.opts.length;
+ if(s.type==="multi")return (a[s.id]||[]).length>0;
+ return a[s.id]!=null}
+function opt(id,val,label,on,n){return `<button type="button" class="opt" data-k="${id}" data-v="${val}" aria-pressed="${on}">${n!=null?`<span class="n">${n}</span>`:""}<span>${label}</span></button>`}
+function render(){
+ const L=vis();if(st.i>=L.length)st.i=L.length-1;const s=L[st.i],a=st.a;
+ document.getElementById("prog").style.width=(st.i/(L.length-1)*100)+"%";
+ document.getElementById("step").textContent=s.type==="intro"?"Опрос жителей · 10 минут":s.type==="done"?"Готово":`Вопрос ${st.i} из ${L.length-2}`;
+ let h="";
+ if(s.type==="intro")h=`<h1>Помогите нам создать клинику, которой вы будете пользоваться</h1><p>В комплексе откроется клиника доказательной медицины долголетия. Прежде чем решить, что в ней будет и сколько это будет стоить, мы хотим спросить вас. Сначала два вопроса о вас, чтобы показать расчёт именно для вашего пола и возраста. Опрос займёт около 10 минут, ответы анонимны и используются только в обобщённом виде.</p>`;
+ else if(s.type==="done")h=`<h1>Спасибо!</h1><p>Ваши ответы помогут сделать клинику такой, какой она нужна жителям.</p><p class="note">Прототип: ответы ниже никуда не отправляются. В рабочей версии они уходят в общую таблицу.</p><button class="btn back" type="button" id="cp">Скопировать ответы</button> <button class="btn go" type="button" id="again">Пройти заново</button><pre id="out"></pre>`;
+ else{
+  h=(s.pre?s.pre(a):"")+`<span class="tag">${s.tag}</span><h2>${s.q}</h2>`+(s.hint?`<p class="hint">${s.hint}</p>`:`<p class="hint">${{multi:"Можно выбрать несколько.",text:"Необязательно.",vw:"Каждый следующий ползунок не меньше предыдущего."}[s.type]||""}</p>`);
+  if(s.type==="one")h+=`<div class="opts">${s.opts.map(([v,l])=>opt(s.id,v,l,a[s.id]===v)).join("")}</div>`;
+  if(s.type==="multi")h+=`<div class="opts">${s.opts.map(([v,l])=>opt(s.id,v,l,(a[s.id]||[]).includes(v))).join("")}</div>`;
+  if(s.type==="scale")h+=`<div class="scale">${[1,2,3,4,5].map(n=>opt(s.id,n,n,a[s.id]==n)).join("")}</div><div class="ends"><span>1 — ${s.ends[0]}</span><span>5 — ${s.ends[1]}</span></div>`;
+  if(s.type==="rank"){const r=a[s.id]||[];h+=`<div class="opts rk">${s.opts.map(([v,l])=>opt(s.id,v,l,r.includes(v),r.includes(v)?r.indexOf(v)+1:"")).join("")}</div><div class="ends"><button type="button" class="btn back" id="rr">Сбросить порядок</button></div>`}
+  if(s.type==="text")h+=`<textarea id="t_${s.id}" aria-label="${s.q}">${(a[s.id]||"").replace(/</g,"&lt;")}</textarea>`;
+  if(s.type==="vw")h+=VW.map(([k,l])=>{const v=a[s.id+k];return `<div class="sl ${v==null?"untouched":""}"><label for="r_${s.id+k}">${l}</label><div class="val ${v==null?"empty":""}" id="v_${s.id+k}">${v==null?"Передвиньте ползунок":fmt(v)}</div><input type="range" id="r_${s.id+k}" data-k="${s.id+k}" min="0" max="${s.max}" step="5000" value="${v??0}"></div>`}).join("")+`<div class="err" id="err"></div>`;
+  if(s.type==="slider"){const v=a[s.id];h+=`<div class="sl ${v==null?"untouched":""}"><div class="val ${v==null||v==="none"?"empty":""}" id="v_${s.id}">${v==null?"Передвиньте ползунок":v==="none"?s.none:fmt(v)}</div><input type="range" id="r_${s.id}" data-k="${s.id}" min="0" max="${s.max}" step="${s.step}" value="${typeof v==="number"?v:s.max}" aria-label="${s.q}"></div><div class="opts">${opt(s.id,"none",s.none,v==="none")}</div>`}
+  if(s.type==="intent")h+=`<div class="grid">${s.rows.map(([k,l])=>`<div class="row"><h4>${l}</h4><div class="opts">${INT.map(x=>opt(k,x,x,a[k]===x)).join("")}</div></div>`).join("")}</div>`;
+ }
+ app.innerHTML=h;
+ bk.style.visibility=st.i?"visible":"hidden";
+ nx.style.display=s.type==="done"||s.type==="one"||s.type==="scale"||s.type==="intent"?"none":"";
+ nx.textContent=s.type==="intro"?"Начать":"Далее";
+ nx.disabled=!ok(s);
+ if(s.type==="vw")vwErr(s);
+ if(s.type==="done"){const o=JSON.stringify(st.a,null,1);document.getElementById("out").textContent=o;document.getElementById("again").onclick=()=>{st={i:0,a:{}};render()};document.getElementById("cp").onclick=()=>navigator.clipboard.writeText(o).catch(()=>{})}
+ if(st.i!==lastI){window.scrollTo(0,0);lastI=st.i}save();
+}
+function vwErr(s){const v=VW.map(x=>st.a[s.id+x[0]]);const bad=v.some((x,k)=>k&&x!=null&&v[k-1]!=null&&x<v[k-1]);document.getElementById("err").textContent=bad?"Проверьте: каждая следующая цена должна быть не меньше предыдущей.":""}
+function cur(){return vis()[st.i]}
+app.addEventListener("click",e=>{
+ if(e.target.id==="rr"){st.a[cur().id]=[];render();return}
+ const b=e.target.closest(".opt");if(!b)return;const s=cur(),k=b.dataset.k,v=b.dataset.v,a=st.a;
+ if(s.type==="multi"){let r=(a[k]||[]).slice();if(v==="nobody")r=r.includes(v)?[]:[v];else{r=r.filter(x=>x!=="nobody");r=r.includes(v)?r.filter(x=>x!==v):[...r,v]}a[k]=r}
+ else if(s.type==="rank"){let r=(a[k]||[]).slice();r=r.includes(v)?r.filter(x=>x!==v):[...r,v];a[k]=r}
+ else if(s.type==="scale")a[k]=+v;
+ else a[k]=v;
+ render();
+ const auto=s.type==="one"||s.type==="scale"||(s.type==="intent"&&ok(s));
+ if(auto){const i=st.i;setTimeout(()=>{if(st.i===i){st.i++;render()}},250)}});
+app.addEventListener("input",e=>{const s=cur(),t=e.target;
+ if(t.tagName==="TEXTAREA"){st.a[s.id]=t.value;save();return}
+ if(t.type==="range"){const k=t.dataset.k;st.a[k]=+t.value;const el=document.getElementById("v_"+k);el.textContent=fmt(+t.value);el.classList.remove("empty");t.closest(".sl").classList.remove("untouched");
+  if(s.type==="slider")app.querySelectorAll(".opt").forEach(o=>o.setAttribute("aria-pressed","false"));
+  if(s.type==="vw")vwErr(s);nx.disabled=!ok(s);save()}});
+document.getElementById("rst").onclick=()=>{st={i:0,a:{}};render()};
+nx.onclick=()=>{if(nx.disabled)return;st.i++;render()};
+bk.onclick=()=>{if(st.i){st.i--;render()}};
+addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"&&e.target.tagName!=="BUTTON")nx.click()});
+const start=d=>{if(d&&d.a)st=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
