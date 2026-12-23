@@ -104,6 +104,7 @@ const S=[
  T("e2","Сомнения","Что заставило бы вас отказаться от подписки через год?",{type:"text",optional:true,show:resident}),
  T("f1","Последний шаг","Хотите получить приоритетную запись и стать одним из первых подписчиков клиники?",{type:"one",opts:[["yes","Да"],["no","Нет"]]}),
  T("f4","О вас","Кто будет жить в квартире?",{type:"multi",opts:[["kids","Дети до 18"],["old","Родственники старше 65"],["adults","Только взрослые до 65"]],show:resident}),
+ T("g1","Подарки","Оставьте контакты, чтобы получить подарки",{type:"contact",hint:"По желанию: опрос можно завершить и без контактов."}),
  {id:"done",type:"done"}
 ];
 let st={i:0,a:{}},lastI=-1,timer=0,shownAt=0;
@@ -114,7 +115,7 @@ const nb=x=>String(x).replace(/(\d) (?=\d{3})/g,"$1\u00a0").replace(/ (?=(тыс
 const vis=()=>S.filter(s=>!s.show||s.show(st.a));
 const save=()=>window.claude?.hot?.snapshot?.(()=>st);
 function ok(s){const a=st.a;
- if(["intro","done"].includes(s.type)||s.optional)return true;
+ if(["intro","done"].includes(s.type)||s.type==="contact"||s.optional)return true;
  if(s.type==="intent")return s.rows.every(r=>a[r[0]]);
  if(s.type==="vw"){const v=VW.map(x=>a[s.id+x[0]]);if(v.some(x=>x==null))return false;return v.every((x,k)=>!k||x>=v[k-1])}
  if(s.type==="rank")return (a[s.id]||[]).length===s.opts.length;
@@ -130,7 +131,7 @@ function render(){
  document.getElementById("step").textContent=cover?"":`Вопрос ${st.i} из ${N}`;
  if(!cover)lights(N,st.i);
  let h="";
- if(s.type==="intro")h=`<div class="eyebrow">Опрос жителей Swiss Collection</div><h1><span>Что вы</span> <span>пожелаете себе</span> <span>в новом году?</span></h1><div class="flake" aria-hidden="true">${ic.flake}</div><p>Помогите нам решить, какие услуги нужны в клинике долголетия в вашем доме.</p><details class="about"><summary><span>10 минут&nbsp; ·&nbsp; Анонимно&nbsp; ·&nbsp; <u>Подробнее</u></span></summary><p><b>Помогите нам создать клинику, которой вы будете пользоваться</b></p><p>В комплексе откроется клиника доказательной медицины долголетия. Прежде чем решить, что в ней будет и сколько это будет стоить, мы хотим спросить вас. Сначала два вопроса о вас, чтобы показать расчёт именно для вашего пола и возраста. Опрос займёт около 10 минут, ответы анонимны и используются только в обобщённом виде.</p></details>`;
+ if(s.type==="intro")h=`<div class="eyebrow">Опрос жителей Swiss Collection</div><h1><span>Что вы</span> <span>пожелаете себе</span> <span>в новом году?</span></h1><div class="flake" aria-hidden="true">${ic.flake}</div><p>Помогите нам решить, какие услуги нужны в клинике долголетия в вашем доме.</p><details class="about"><summary><span>10 минут&nbsp; ·&nbsp; <u>Подробнее</u></span></summary><p><b>Помогите нам создать клинику, которой вы будете пользоваться</b></p><p>В комплексе откроется клиника доказательной медицины долголетия. Прежде чем решить, что в ней будет и сколько это будет стоить, мы хотим спросить вас. Сначала два вопроса о вас, чтобы показать расчёт именно для вашего пола и возраста. Опрос займёт около 10 минут. В конце можно оставить имя и номер телефона, чтобы получить подарки.</p></details>`;
  else if(s.type==="done")h=`<div class="eyebrow">Swiss Collection · Астана</div><h1>Спасибо!</h1><div class="flake" aria-hidden="true">${ic.flake}</div><p>Ваши ответы помогут сделать клинику такой, какой она нужна жителям.</p><p class="ny">С наступающим Новым годом! Желаем вам и вашим близким здоровья, тепла и долгих счастливых лет.</p>`;
  else{
   h=(s.pre?s.pre(a):"")+`<span class="tag">${s.tag}</span><h2 id="q">${s.q}</h2>`+(s.hint?`<p class="hint">${s.hint}</p>`:`<p class="hint" id="hint">${{multi:"Можно выбрать несколько.",text:"Необязательно.",vw:"Каждый следующий ползунок не меньше предыдущего."}[s.type]||""}</p>`);
@@ -140,15 +141,17 @@ function render(){
   if(s.type==="rank"){const r=a[s.id]||[];h+=`<div class="opts rk" role="group" aria-labelledby="q">${s.opts.map(([v,l])=>opt(s.id,v,l,r.includes(v),r.includes(v)?r.indexOf(v)+1:"")).join("")}</div><div class="ends"><button type="button" class="btn back" id="rr">Сбросить порядок</button></div>`}
   if(s.type==="text")h+=`<textarea id="t_${s.id}" aria-label="${s.q}">${(a[s.id]||"").replace(/</g,"&lt;")}</textarea>`;
   if(s.type==="vw")h+=VW.map(([k,l])=>{const v=a[s.id+k];return `<div class="sl ${v==null?"untouched":""}"><label for="r_${s.id+k}">${l}</label><div class="val ${v==null?"empty":""}" id="v_${s.id+k}">${v==null?"Передвиньте ползунок":fmt(v)}</div><input type="range" id="r_${s.id+k}" data-k="${s.id+k}" min="0" max="${s.max}" step="5000" value="${v??0}" aria-valuetext="${v==null?"Не выбрано":fmt(v)}" aria-describedby="err"></div>`}).join("")+`<div class="err" id="err" role="alert"></div>`;
+  if(s.type==="contact")h+=`<div class="sl"><label for="g1name">Имя</label><input type="text" id="g1name" autocomplete="name" maxlength="100" aria-describedby="err"></div><div class="sl"><label for="g1phone">Номер телефона</label><input type="tel" id="g1phone" autocomplete="tel" maxlength="30" placeholder="+7 700 000 00 00" aria-describedby="err"></div><div class="err" id="err" role="alert"></div>`;
   if(s.type==="slider"){const v=a[s.id];h+=`<div class="sl ${v==null?"untouched":""}"><div class="val ${v==null||v==="none"?"empty":""}" id="v_${s.id}">${v==null?"Передвиньте ползунок":v==="none"?s.none:fmt(v)}</div><input type="range" id="r_${s.id}" data-k="${s.id}" min="0" max="${s.max}" step="${s.step}" value="${typeof v==="number"?v:s.max}" aria-label="${s.q}" aria-valuetext="${v==null?"Не выбрано":v==="none"?s.none:fmt(v)}"></div><div class="opts">${opt(s.id,"none",s.none,v==="none")}</div>`}
   if(s.type==="intent")h+=`<div class="grid">${s.rows.map(([k,l])=>`<div class="row"><h4 id="h_${k}">${nb(l)}</h4><div class="opts" role="group" aria-labelledby="h_${k}">${INT.map(x=>opt(k,x,x,a[k]===x)).join("")}</div></div>`).join("")}</div>`;
  }
  clearTimeout(timer);app.innerHTML=h;
  bk.style.visibility=st.i?"visible":"hidden";
  nx.style.display=s.type==="done"||s.type==="one"||s.type==="scale"||s.type==="intent"?"none":"";
- nx.innerHTML=s.type==="intro"?'Начать опрос <span aria-hidden="true">→</span>':"Далее";
+ nx.innerHTML=s.type==="intro"?'Начать опрос <span aria-hidden="true">→</span>':s.type==="contact"?"Завершить":"Далее";
  nx.disabled=!ok(s);
  if(s.type==="vw")vwErr(s);
+ if(s.type==="contact")contacts().forEach(el=>el.value=a[el.id]||"");
  if(st.i!==lastI){window.scrollTo(0,0);shownAt=performance.now();
   // Фокус на начало нового шага; при первой загрузке не трогаем
   if(lastI>=0){const f=app.querySelector("h1,h2,h3");f.tabIndex=-1;f.focus({preventScroll:true})}
@@ -169,6 +172,12 @@ function sync(s){const a=st.a;
 function go(d){clearTimeout(timer);st.i+=d;render()}
 function vwErr(s){const v=VW.map(x=>st.a[s.id+x[0]]);const bad=v.some((x,k)=>k&&x!=null&&v[k-1]!=null&&x<v[k-1]);app.querySelectorAll("input[type=range]").forEach((el,k)=>el.setAttribute("aria-invalid",k>0&&v[k]!=null&&v[k-1]!=null&&v[k]<v[k-1]));
  const er=document.getElementById("err"),msg=bad?"Проверьте: каждая следующая цена должна быть не меньше предыдущей.":"";if(er.textContent!==msg)er.textContent=msg}
+const contacts=()=>[...app.querySelectorAll("#g1name,#g1phone")];
+// Контакты: либо оба поля пустые, либо имя и похожий на настоящий номер
+function contactOk(){const [n,p]=contacts(),name=n.value.trim(),phone=p.value.trim(),d=phone.replace(/\D/g,"").length;
+ const bad=!name&&!phone?null:!name?[n,"Укажите имя."]:!phone?[p,"Укажите номер телефона."]:d<10||d>15||/[^\d\s()+.-]/.test(phone)?[p,"Проверьте номер телефона: нужно не меньше 10 цифр."]:null;
+ contacts().forEach(el=>el.setAttribute("aria-invalid",!!bad&&el===bad[0]));
+ document.getElementById("err").textContent=bad?bad[1]:"";if(bad)bad[0].focus();return !bad}
 function cur(){return vis()[st.i]}
 // Второй клик двойного нажатия не должен отвечать на уже следующий вопрос
 const ghost=e=>e.detail>1&&performance.now()-shownAt<400;
@@ -188,13 +197,14 @@ function setRange(t){const s=cur(),k=t.dataset.k;st.a[k]=+t.value;const el=docum
  if(s.type==="vw")vwErr(s);nx.disabled=!ok(s);save()}
 app.addEventListener("input",e=>{const t=e.target;
  if(t.tagName==="TEXTAREA"){st.a[cur().id]=t.value;save();return}
+ if(t.id==="g1name"||t.id==="g1phone"){st.a[t.id]=t.value;t.setAttribute("aria-invalid","false");document.getElementById("err").textContent="";save();return}
  if(t.type==="range")setRange(t)});
 // Край шкалы (например, 0 ₸) можно выбрать явно: нажатием на бегунок или клавишей, хотя браузер не шлёт input
 const pick=t=>{if(t.isConnected&&t.type==="range"&&typeof st.a[t.dataset.k]!=="number")setRange(t)};
 app.addEventListener("click",e=>pick(e.target));
 app.addEventListener("keyup",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","PageUp","PageDown"," "].includes(e.key))pick(e.target)});
 document.querySelectorAll(".rst").forEach(b=>b.onclick=()=>{clearTimeout(timer);st={i:0,a:{}};render()});
-nx.onclick=e=>{if(nx.disabled||ghost(e))return;go(1)};
+nx.onclick=e=>{if(nx.disabled||ghost(e)||(cur().type==="contact"&&!contactOk()))return;go(1)};
 bk.onclick=()=>{if(st.i)go(-1)};
 addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.repeat&&nx.style.display!=="none"&&!["TEXTAREA","BUTTON","SUMMARY"].includes(e.target.tagName))nx.click()});
 const start=d=>{if(d&&d.a)st=d;render()};
