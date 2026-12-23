@@ -76,7 +76,7 @@ T["Рейтинг: снятие, сдвиг, сброс"]=async()=>{const p=awai
  await p.locator("#rr").click();eq((await st(p)).a.c4,[]);for(const v of ["dx","life","chronic","mind","senior","gp"])await click(p,"c4",v);eq(await p.locator("#next").isDisabled(),false)};
 T["d4: «Никого» взаимоисключающий"]=async()=>{const p=await open(NEW,{i:20,a:{a1:"live",b4:"lt1",d1e:"Точно да"}});await click(p,"d4","spouse");await click(p,"d4","nobody");eq((await st(p)).a.d4,["nobody"]);await click(p,"d4","kids18");eq((await st(p)).a.d4,["kids18"]);await click(p,"d4","kids18");eq(await p.locator("#next").isDisabled(),true)};
 T["Контакты: по желанию, проверка полей, без обещания анонимности"]=async()=>{const p=await open(NEW,{i:21,a:{a1:"rent",b4:"never",d1e:"Точно да"}}),nx=p.locator("#next"),err=()=>p.locator("#err").textContent();
- eq(await q(p),"Оставьте контакты, чтобы получить подарки");await p.locator("#g1name").fill("Анна");await nx.click();eq(await err(),"Укажите номер телефона.");eq((await st(p)).i,21);
+ eq(await q(p),"Оставьте контакты, чтобы получить новогодние подарки от RAAF Group");await p.locator("#g1name").fill("Анна");await nx.click();eq(await err(),"Укажите номер телефона.");eq((await st(p)).i,21);
  await p.locator("#g1phone").fill("12345");eq(await err(),"");await nx.click();eq(/не меньше 10 цифр/.test(await err()),true);
  await p.locator("#g1name").fill(" ");await p.locator("#g1phone").fill("87011234567");await nx.click();eq(await err(),"Укажите имя.");
  await p.locator("#g1name").fill('Анна "<b>');await p.locator("#g1phone").press("Enter");await step(p,22);
